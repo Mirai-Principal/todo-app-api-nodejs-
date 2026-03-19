@@ -21,7 +21,7 @@ export const TaskModel = {
         return new Promise((resolve, reject) => {
             db.all(`SELECT * FROM tasks`, [], (err, rows) => {
                 if (err) reject(err);
-                else resolve(rows);
+                else resolve(rows as Task[]);
             });
         });
     },
@@ -34,7 +34,7 @@ export const TaskModel = {
                 [status],
                 (err, rows) => {
                     if (err) reject(err);
-                    else resolve(rows);
+                    else resolve(rows as Task[]);
                 }
             );
         });
