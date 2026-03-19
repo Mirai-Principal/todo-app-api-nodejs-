@@ -2,7 +2,13 @@ import express from 'express';
 import cors from 'cors';
 import taskRoutes from './routes/task.routes';
 
+import swaggerUi from 'swagger-ui-express';
+import { openApiDocument } from './docs/swagger';
+
 const app = express();
+
+// Swagger
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiDocument));
 
 // Middleware
 app.use(cors()); //? CORS permite que el frontend se comunique con el backend
